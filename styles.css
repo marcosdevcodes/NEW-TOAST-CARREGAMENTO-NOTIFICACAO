@@ -1,0 +1,115 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background: #333;
+}
+
+.buttons{
+    margin: 50px;
+    display: flex;
+    gap: 10px;
+}
+
+button{
+    width: 120px;
+    height: 40px;
+    border: none;
+    outline: none;
+    background: green;
+    color: #161616;
+    font-size: 16px;
+    font-weight: 900;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+/* button:hover{
+    background: #2575a6;
+    transform: translateY(-3px);
+} */
+#toastBox{
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.toast{
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 400px;
+    height: 80px;
+    font-weight: 900;
+    font-size: 20px;
+    background: #030303;
+    color: #fff;
+    border-radius: 5px;
+    padding: 30px;
+    margin: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    user-select: none;
+    animation: moveLeft .5s linear forwards;
+    transform: translateX(100%);
+}
+@keyframes moveLeft{
+    100%{
+        transform: translateX(0);
+    }
+}
+.toast i{
+    margin: 0 20px;
+    font-size: 35px;
+    color: green;
+}
+.toast.error i{
+    color: red;
+}
+.toast.info i{
+    color: orange;
+}
+.toast.warning i{
+    color: #ffd106;
+}
+
+.toast::after{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: #09ff00;
+    animation: decreaseWidth 4s linear forwards;
+}
+@keyframes decreaseWidth{
+    100%{
+        width: 0;
+    }
+}
+.toast.error::after{
+    background: red;
+}   
+.toast.info::after{
+    background: orange;
+}
+.toast.warning::after{
+    background: #ffd106;
+}
+button:nth-child(2){
+    background: red;
+}
+button:nth-child(3){
+    background: orange;
+}
+button:nth-child(4){
+    background: #ffd106;
+}
